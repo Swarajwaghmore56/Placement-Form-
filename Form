@@ -1,0 +1,135 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Placement Form</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 400px;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    color: #1e3c72;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16325c;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Placement Form</h2>
+
+    <form onsubmit="return validateForm()">
+        
+        <input type="text" id="name" placeholder="Full Name">
+        <div id="nameError" class="error"></div>
+
+        <input type="email" id="email" placeholder="Email">
+        <div id="emailError" class="error"></div>
+
+        <input type="text" id="phone" placeholder="Phone Number">
+        <div id="phoneError" class="error"></div>
+
+        <input type="text" id="college" placeholder="College Name">
+
+        <select id="branch">
+            <option value="">Select Branch</option>
+            <option>Computer Science</option>
+            <option>IT</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+        </select>
+
+        <input type="number" id="cgpa" placeholder="CGPA">
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+
+    let valid = true;
+
+    // Clear previous errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("phoneError").innerText = "";
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+    }
+
+    // Email validation
+    if (email === "" || !email.includes("@")) {
+        document.getElementById("emailError").innerText = "Valid email required";
+        valid = false;
+    }
+
+    // Phone validation
+    if (phone === "" || phone.length != 10) {
+        document.getElementById("phoneError").innerText = "Enter 10 digit phone number";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Form Submitted Successfully 🚀");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
+```
